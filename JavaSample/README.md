@@ -1,6 +1,6 @@
 # ADwhale Mediation SDK - Java 샘플
 
-ADwhale Mediation SDK **2.7.11** 연동 예시를 Java로 작성한 샘플 앱입니다.
+ADwhale Mediation SDK **2.7.12** 연동 예시를 Java로 작성한 샘플 앱입니다.
 
 ## 요구 사항
 
@@ -13,7 +13,7 @@ ADwhale Mediation SDK **2.7.11** 연동 예시를 Java로 작성한 샘플 앱�
 | Android Gradle Plugin | 8.1.0 |
 | Gradle | 8.0.2 |
 
-## 의존성 (2.7.11 기준)
+## 의존성 (2.7.12 기준)
 
 ### 저장소 (`build.gradle`, 프로젝트 수준)
 
@@ -38,21 +38,21 @@ allprojects {
 
 | 구분 | 라이브러리 | 버전 |
 |---|---|---|
-| 기본 | `net.adwhale.sdk.mediation:adwhale-mediation-sdk` | 2.7.11 |
-| 기본 | `net.adwhale.sdk.cauly.adapter:cauly-sdk` | 3.5.47.2 |
-| 옵션(제외 가능) | `net.adwhale.sdk.admize.adapter:admize-sdk` | 1.0.10.0 |
-| 옵션(제외 가능) | `net.adwhale.sdk.adfit.adapter:adfit-sdk` | 3.21.17.8 |
-| 옵션(제외 가능) | `net.adwhale.sdk.admob.adapter:admob-sdk` | 25.4.0.0 |
-| 옵션(제외 가능) | `net.adwhale.sdk.levelplay.adapter:levelplay-sdk` | 8.12.0.8 |
+| 기본 | `net.adwhale.sdk.mediation:adwhale-mediation-sdk` | 2.7.12 |
+| 기본 | `net.adwhale.sdk.cauly.adapter:cauly-sdk` | 3.5.47.3 |
+| 옵션(제외 가능) | `net.adwhale.sdk.admize.adapter:admize-sdk` | 1.0.10.1 |
+| 옵션(제외 가능) | `net.adwhale.sdk.adfit.adapter:adfit-sdk` | 3.21.17.9 |
+| 옵션(제외 가능) | `net.adwhale.sdk.admob.adapter:admob-sdk` | 25.4.0.1 |
+| 옵션(제외 가능) | `net.adwhale.sdk.levelplay.adapter:levelplay-sdk` | 8.12.0.9 |
 
 ```groovy
 dependencies {
-    implementation 'net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.11'
-    implementation 'net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.2'
-    implementation 'net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.0'
-    implementation 'net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.8'
-    implementation 'net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.0'
-    implementation 'net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.8'
+    implementation 'net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.12'
+    implementation 'net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.3'
+    implementation 'net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.1'
+    implementation 'net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.9'
+    implementation 'net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.1'
+    implementation 'net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.9'
 
     // 앱 오프닝 광고에서 ProcessLifecycleOwner 사용 시 필요
     implementation 'androidx.lifecycle:lifecycle-process:2.6.2'

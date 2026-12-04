@@ -1,6 +1,6 @@
 # ADwhale Mediation SDK - Compose 샘플
 
-ADwhale Mediation SDK **2.7.11** 연동 예시를 Jetpack Compose로 작성한 샘플 앱입니다.
+ADwhale Mediation SDK **2.7.12** 연동 예시를 Jetpack Compose로 작성한 샘플 앱입니다.
 
 ## 요구 사항
 
@@ -15,9 +15,9 @@ ADwhale Mediation SDK **2.7.11** 연동 예시를 Jetpack Compose로 작성한 �
 | Kotlin | 2.2.21 |
 | Compose BOM | 2024.09.00 |
 
-> AdMob 어댑터(`admob-sdk` 25.4.0.0)를 쓰는 Kotlin 앱은 Kotlin Gradle 플러그인 **2.2.0 이상**이 필요합니다. 그보다 낮으면 `Module was compiled with an incompatible version of Kotlin` 오류로 빌드가 실패합니다.
+> AdMob 어댑터(`admob-sdk` 25.4.0.1)를 쓰는 Kotlin 앱은 Kotlin Gradle 플러그인 **2.2.0 이상**이 필요합니다. 그보다 낮으면 `Module was compiled with an incompatible version of Kotlin` 오류로 빌드가 실패합니다.
 
-## 의존성 (2.7.11 기준)
+## 의존성 (2.7.12 기준)
 
 ### 저장소 (`settings.gradle.kts`)
 
@@ -43,21 +43,21 @@ dependencyResolutionManagement {
 
 | 구분 | 라이브러리 | 버전 |
 |---|---|---|
-| 기본 | `net.adwhale.sdk.mediation:adwhale-mediation-sdk` | 2.7.11 |
-| 기본 | `net.adwhale.sdk.cauly.adapter:cauly-sdk` | 3.5.47.2 |
-| 옵션(제외 가능) | `net.adwhale.sdk.admize.adapter:admize-sdk` | 1.0.10.0 |
-| 옵션(제외 가능) | `net.adwhale.sdk.adfit.adapter:adfit-sdk` | 3.21.17.8 |
-| 옵션(제외 가능) | `net.adwhale.sdk.admob.adapter:admob-sdk` | 25.4.0.0 |
-| 옵션(제외 가능) | `net.adwhale.sdk.levelplay.adapter:levelplay-sdk` | 8.12.0.8 |
+| 기본 | `net.adwhale.sdk.mediation:adwhale-mediation-sdk` | 2.7.12 |
+| 기본 | `net.adwhale.sdk.cauly.adapter:cauly-sdk` | 3.5.47.3 |
+| 옵션(제외 가능) | `net.adwhale.sdk.admize.adapter:admize-sdk` | 1.0.10.1 |
+| 옵션(제외 가능) | `net.adwhale.sdk.adfit.adapter:adfit-sdk` | 3.21.17.9 |
+| 옵션(제외 가능) | `net.adwhale.sdk.admob.adapter:admob-sdk` | 25.4.0.1 |
+| 옵션(제외 가능) | `net.adwhale.sdk.levelplay.adapter:levelplay-sdk` | 8.12.0.9 |
 
 ```kotlin
 dependencies {
-    implementation("net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.11")
-    implementation("net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.2")
-    implementation("net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.0")
-    implementation("net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.8")
-    implementation("net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.0")
-    implementation("net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.8")
+    implementation("net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.12")
+    implementation("net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.3")
+    implementation("net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.1")
+    implementation("net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.9")
+    implementation("net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.1")
+    implementation("net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.9")
 
     // 앱 오프닝 광고에서 ProcessLifecycleOwner 사용 시 필요
     implementation("androidx.lifecycle:lifecycle-process:2.6.2")
