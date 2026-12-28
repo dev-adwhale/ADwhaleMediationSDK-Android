@@ -67,6 +67,7 @@
 -keep class net.adwhale.sdk.mediation.ads.ADWHALE_RESULT_CODE {*;}
 -keep class net.adwhale.sdk.mediation.ads.ADWHALE_NATIVE_TEMPLATE {*;}
 -keep class net.adwhale.sdk.mediation.ads.ADWHALE_POPUP_AD_CLOSE_REASON {*;}
+-keep class net.adwhale.sdk.mediation.ads.ADWHALE_OFFERWALL_RESULT_CODE {*;}
 -keep class net.adwhale.sdk.mediation.ads.GdprConsentStatus {*;}
 
 -keep class net.adwhale.sdk.utils.AdWhaleLog$LogLevel{*;}
@@ -116,7 +117,6 @@
     public *** setDebugEnabled(***);
     public *** setAdWhaleMediationNativeAdViewListener(***);
     public *** setPlacementUid(***);
-    public *** setPlacementName(***);
     public *** setRegion(***);
     public *** setGcoder(***, ***);
     public *** resume();
@@ -209,6 +209,17 @@
 
 -keep interface net.adwhale.sdk.mediation.ads.AdWhaleMediationTransitionPopupAdListener {*;}
 
+-keepclasseswithmembers class net.adwhale.sdk.mediation.ads.AdWhaleMediationOfferwall {
+    public <init>(...);
+    public *** getPlacementUid();
+    public *** setUserId(***);
+    public *** setTitle(***);
+    public *** showOfferwall(***, ***);
+    public *** destroy();
+}
+
+-keep interface net.adwhale.sdk.mediation.ads.AdWhaleMediationOfferwallListener {*;}
+
 #================== AdWhale Mediation SDK Proguard for Release 적용 코드 끝 ==================
 
 #================== AdWhale Cauly Adapter SDK Proguard for Release 적용 코드 시작 ==================
@@ -226,6 +237,8 @@
 -keep class net.adwhale.sdk.cauly.adapter.CaulyCustomEventBannerLoader {*;}
 
 -keep class net.adwhale.sdk.cauly.adapter.CaulyCustomEventRewardLoader {*;}
+
+-keep class net.adwhale.sdk.cauly.adapter.CaulyExitPopupAdLoader {*;}
 
 #================== AdWhale Cauly Adapter SDK Proguard for Release 적용 코드 끝 ==================
 
@@ -325,3 +338,11 @@
 }
 
 #================== AdWhale LevelPlay Adapter SDK Proguard for Release 적용 코드 끝 ==================
+
+#================== AdWhale PointClick Adapter SDK Proguard for Release 적용 코드 시작 ==================
+
+-keep class net.adwhale.sdk.pointclick.adapter.PointClickOfferwallLoader {*;}
+-keepattributes Signature
+-keep,allowobfuscation,allowshrinking class io.reactivex.Single
+
+#================== AdWhale PointClick Adapter SDK Proguard for Release 적용 코드 끝 ==================

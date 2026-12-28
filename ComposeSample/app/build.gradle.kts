@@ -66,22 +66,25 @@ dependencies {
 //    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
     // --- AdWhale Mediation sdk ---
-    implementation("net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.12")
+    implementation("net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.13")
 
     // cauly adapter sdk
-    implementation("net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.4")
+    implementation("net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.5")
 
     // admize adapter sdk
-    implementation("net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.1")
+    implementation("net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.2")
 
     // adfit adapter sdk
-    implementation("net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.9")
+    implementation("net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.10")
 
     // admob adapter sdk
-    implementation("net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.2")
+    implementation("net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.3")
 
     // levelplay adapter sdk
-    implementation("net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.9")
+    implementation("net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.10")
+
+    // pointclick adapter sdk (오퍼월)
+    implementation("net.adwhale.sdk.pointclick.adapter:pointclick-sdk:1.1.18.0")
 
     // --- Lifecycle Process (ProcessLifecycleOwner 용) ---
     implementation("androidx.lifecycle:lifecycle-process:2.6.2")

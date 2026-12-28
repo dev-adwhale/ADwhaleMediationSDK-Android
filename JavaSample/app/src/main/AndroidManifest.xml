@@ -51,6 +51,9 @@
         <activity
             android:name=".reward.ProgrammaticRewardAdMainActivity"
             android:exported="true" />
+        <activity
+            android:name=".offerwall.OfferwallMainActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="net.adwhale.sdk.mediation.PUBLISHER_UID"

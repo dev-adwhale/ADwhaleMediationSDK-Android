@@ -12,4 +12,5 @@
     <string name="app_open_placement_uid">ADwhale Mediation SDK 가이드 내 키값 참조</string>
     <string name="exit_popup_placement_uid">ADwhale Mediation SDK 가이드 내 키값 참조</string>
     <string name="transition_popup_placement_uid">ADwhale Mediation SDK 가이드 내 키값 참조</string>
+    <string name="offerwall_placement_uid">ADwhale Mediation SDK 가이드 내 키값 참조</string>
 </resources>

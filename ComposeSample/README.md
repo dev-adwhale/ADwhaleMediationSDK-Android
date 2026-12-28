@@ -1,6 +1,6 @@
 # ADwhale Mediation SDK - Compose 샘플
 
-ADwhale Mediation SDK **2.7.12** 연동 예시를 Jetpack Compose로 작성한 샘플 앱입니다.
+ADwhale Mediation SDK **2.7.13** 연동 예시를 Jetpack Compose로 작성한 샘플 앱입니다.
 
 ## 요구 사항
 
@@ -15,9 +15,9 @@ ADwhale Mediation SDK **2.7.12** 연동 예시를 Jetpack Compose로 작성한 �
 | Kotlin | 2.2.21 |
 | Compose BOM | 2024.09.00 |
 
-> AdMob 어댑터(`admob-sdk` 25.4.0.2)를 쓰는 Kotlin 앱은 Kotlin Gradle 플러그인 **2.2.0 이상**이 필요합니다. 그보다 낮으면 `Module was compiled with an incompatible version of Kotlin` 오류로 빌드가 실패합니다.
+> AdMob 어댑터(`admob-sdk` 25.4.0.3)를 쓰는 Kotlin 앱은 Kotlin Gradle 플러그인 **2.2.0 이상**이 필요합니다. 그보다 낮으면 `Module was compiled with an incompatible version of Kotlin` 오류로 빌드가 실패합니다.
 
-## 의존성 (2.7.12 기준)
+## 의존성 (2.7.13 기준)
 
 ### 저장소 (`settings.gradle.kts`)
 
@@ -35,29 +35,41 @@ dependencyResolutionManagement {
         maven(url = "https://cauly.github.io/admize-sdk-android-maven/maven-repo")
         // AdFit SDK
         maven(url = "https://devrepo.kakao.com/nexus/content/groups/public/")
+        // PointClick SDK (오퍼월을 쓰는 경우)
+        maven(url = "https://pointclicksdk.github.io/pointclick-sdk-android-maven/maven-repo") {
+            content { includeGroup("kr.co.pointclick.sdk.offerwall") }
+        }
+        // PointClick SDK가 사용하는 라이브러리 (오퍼월을 쓰는 경우)
+        maven(url = "https://jitpack.io") {
+            content { includeGroup("com.github.hannesa2") }
+        }
     }
 }
 ```
+
+오퍼월(PointClick 어댑터)을 쓰는 경우 PointClick 저장소와 jitpack 저장소가 모두 필요합니다. 하나라도 빠지면 의존성을 찾지 못해 빌드가 실패합니다.
 
 ### 라이브러리 (`app/build.gradle.kts`)
 
 | 구분 | 라이브러리 | 버전 |
 |---|---|---|
-| 기본 | `net.adwhale.sdk.mediation:adwhale-mediation-sdk` | 2.7.12 |
-| 기본 | `net.adwhale.sdk.cauly.adapter:cauly-sdk` | 3.5.47.4 |
-| 옵션(제외 가능) | `net.adwhale.sdk.admize.adapter:admize-sdk` | 1.0.10.1 |
-| 옵션(제외 가능) | `net.adwhale.sdk.adfit.adapter:adfit-sdk` | 3.21.17.9 |
-| 옵션(제외 가능) | `net.adwhale.sdk.admob.adapter:admob-sdk` | 25.4.0.2 |
-| 옵션(제외 가능) | `net.adwhale.sdk.levelplay.adapter:levelplay-sdk` | 8.12.0.9 |
+| 기본 | `net.adwhale.sdk.mediation:adwhale-mediation-sdk` | 2.7.13 |
+| 기본 | `net.adwhale.sdk.cauly.adapter:cauly-sdk` | 3.5.47.5 |
+| 옵션(제외 가능) | `net.adwhale.sdk.admize.adapter:admize-sdk` | 1.0.10.2 |
+| 옵션(제외 가능) | `net.adwhale.sdk.adfit.adapter:adfit-sdk` | 3.21.17.10 |
+| 옵션(제외 가능) | `net.adwhale.sdk.admob.adapter:admob-sdk` | 25.4.0.3 |
+| 옵션(제외 가능) | `net.adwhale.sdk.levelplay.adapter:levelplay-sdk` | 8.12.0.10 |
+| 옵션(오퍼월, 제외 가능) | `net.adwhale.sdk.pointclick.adapter:pointclick-sdk` | 1.1.18.0 |
 
 ```kotlin
 dependencies {
-    implementation("net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.12")
-    implementation("net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.4")
-    implementation("net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.1")
-    implementation("net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.9")
-    implementation("net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.2")
-    implementation("net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.9")
+    implementation("net.adwhale.sdk.mediation:adwhale-mediation-sdk:2.7.13")
+    implementation("net.adwhale.sdk.cauly.adapter:cauly-sdk:3.5.47.5")
+    implementation("net.adwhale.sdk.admize.adapter:admize-sdk:1.0.10.2")
+    implementation("net.adwhale.sdk.adfit.adapter:adfit-sdk:3.21.17.10")
+    implementation("net.adwhale.sdk.admob.adapter:admob-sdk:25.4.0.3")
+    implementation("net.adwhale.sdk.levelplay.adapter:levelplay-sdk:8.12.0.10")
+    implementation("net.adwhale.sdk.pointclick.adapter:pointclick-sdk:1.1.18.0") // 오퍼월
 
     // 앱 오프닝 광고에서 ProcessLifecycleOwner 사용 시 필요
     implementation("androidx.lifecycle:lifecycle-process:2.6.2")
@@ -87,7 +99,7 @@ dependencies {
 1. Android Studio에서 `ComposeSample` 폴더를 프로젝트로 엽니다.
 2. `app/src/main/res/values/strings.xml`의 값을 발급받은 키로 바꿉니다.
    - `publisher_uid`, `admob_app_id`
-   - 지면 ID: `banner32050_placementUid`, `banner320100_placementUid`, `banner300250_placementUid`, `banner250250_placementUid`, `interstitial_placementUid`, `reward_placementUid`, `native_placement_uid`, `app_open_placement_uid`, `exit_popup_placement_uid`, `transition_popup_placement_uid`
+   - 지면 ID: `banner32050_placementUid`, `banner320100_placementUid`, `banner300250_placementUid`, `banner250250_placementUid`, `interstitial_placementUid`, `reward_placementUid`, `native_placement_uid`, `app_open_placement_uid`, `exit_popup_placement_uid`, `transition_popup_placement_uid`, `offerwall_placement_uid`
 3. Gradle Sync 후 `app`을 실행합니다. 첫 화면에서 광고 유형별 버튼으로 각 예시 화면에 들어갑니다.
 
 ## 화면별 소스
@@ -105,14 +117,17 @@ dependencies {
 | 네이티브 (템플릿 바인딩) | `nativead/ComposeTemplateBindingNativeMainActivity.kt` |
 | 네이티브 (스타일 템플릿 바인딩) | `nativead/ComposeStyledTemplateBindingNativeMainActivity.kt` |
 | 전환 팝업 | `transition/TransitionTestMainActivity.kt` |
+| 오퍼월 | `offerwall/ComposeOfferwallMainActivity.kt` |
 
 화면 UI는 각 Activity 파일 안의 Composable 함수로 작성되어 있고, 배너·네이티브 광고 뷰는 `AndroidView`로 Compose 화면에 넣습니다.
+
+오퍼월은 로드 단계 없이 `showOfferwall()` 한 번으로 열고, 사용자 ID(`setUserId`)가 필수입니다(비어 있으면 `1006`). 사용자 ID 조건, 실패 코드, 매니페스트에 합쳐지는 항목은 [가이드의 오퍼월 페이지](https://adwhale.gitbook.io/adwhale-mediation-sdk/android/readme/4./offerwall)를 참고하세요.
 
 ## ProGuard / 릴리스 빌드
 
 - 샘플은 `isMinifyEnabled = false`이지만, 매체 앱에서 난독화(`isMinifyEnabled = true`)를 켠다면 `app/proguard-rules.pro`의 AdWhale 블록을 매체 앱의 `proguard-rules.pro`에 복사합니다.
   - `AdWhale Mediation SDK` 블록은 필수입니다.
-  - 어댑터 블록(Cauly, Admize, AdFit, Admob, LevelPlay)은 사용하는 어댑터에 해당하는 것만 복사합니다.
+  - 어댑터 블록(Cauly, Admize, AdFit, Admob, LevelPlay, PointClick)은 사용하는 어댑터에 해당하는 것만 복사합니다.
   - `AdManager Adapter SDK` 블록은 Admob 어댑터(`admob-sdk`)에 포함된 클래스용이므로, Admob 어댑터를 쓰면 `Admob Adapter SDK` 블록과 함께 복사합니다.
   - LevelPlay 미디에이션의 하위 네트워크(AppLovin, InMobi, Liftoff, Mintegral, Pangle, Unity 등)를 쓰는 경우 네트워크별 ProGuard 규칙이 추가로 필요합니다. 이 샘플에는 포함되어 있지 않으므로 ADwhale Mediation SDK 가이드에서 해당 네트워크를 선택해 생성된 블록을 사용합니다.
   - Admob 미디에이션으로 **Pangle**을 쓰는 경우 아래 규칙을 추가합니다. Android Gradle Plugin 9.5 이상에서는 없으면 R8 빌드가 실패하고, 그 미만에서는 넣어도 문제없습니다.

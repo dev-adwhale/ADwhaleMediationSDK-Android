@@ -16,6 +16,9 @@
             android:name=".reward.ComposeRewardAdMainActivity"
             android:exported="false" />
         <activity
+            android:name=".offerwall.ComposeOfferwallMainActivity"
+            android:exported="false" />
+        <activity
             android:name=".nativead.ComposeStyledTemplateBindingNativeMainActivity"
             android:exported="false" />
         <activity

@@ -27,6 +27,7 @@ import kr.co.adwhale.sample.interstitial.ProgrammaticInterstitialMainActivity;
 import kr.co.adwhale.sample.nativead.ProgrammaticCustomBindingNativeMainActivity;
 import kr.co.adwhale.sample.nativead.ProgrammaticTemplateBindingNativeMainActivity;
 import kr.co.adwhale.sample.nativead.StyledTemplateBindingNativeMainActivity;
+import kr.co.adwhale.sample.offerwall.OfferwallMainActivity;
 import kr.co.adwhale.sample.reward.ProgrammaticRewardAdMainActivity;
 import kr.co.adwhale.sample.transition.TransitionTestMainActivity;
 
@@ -63,6 +64,7 @@ public class SampleMainActivity extends AppCompatActivity {
         Button btnNativeAdCustomBinding = findViewById(R.id.btn_native_custom_binding);
         Button btnNativeAdTemplateBinding = findViewById(R.id.btn_native_template_binding);
         Button btnNativeAdTemplateBindingWithStyle = findViewById(R.id.btn_native_template_binding_with_style);
+        Button btnOfferwall = findViewById(R.id.btnOfferwall);
 
         etMediaUid.setText(getMetaData());
         btnProgrammaticBanner.setOnClickListener(view -> {
@@ -116,6 +118,12 @@ public class SampleMainActivity extends AppCompatActivity {
         btnNativeAdTemplateBindingWithStyle.setOnClickListener(view -> {
             setMetaData(etMediaUid.getText().toString());
             Intent intent = new Intent(this, StyledTemplateBindingNativeMainActivity.class);
+            startActivity(intent);
+        });
+
+        btnOfferwall.setOnClickListener(view -> {
+            setMetaData(etMediaUid.getText().toString());
+            Intent intent = new Intent(this, OfferwallMainActivity.class);
             startActivity(intent);
         });
 

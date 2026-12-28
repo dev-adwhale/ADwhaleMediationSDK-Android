@@ -21,6 +21,7 @@ import kr.co.adwhale.sample.interstitial.ComposeInterstitialMainActivity
 import kr.co.adwhale.sample.nativead.ComposeCustomBindingNativeMainActivity
 import kr.co.adwhale.sample.nativead.ComposeStyledTemplateBindingNativeMainActivity
 import kr.co.adwhale.sample.nativead.ComposeTemplateBindingNativeMainActivity
+import kr.co.adwhale.sample.offerwall.ComposeOfferwallMainActivity
 import kr.co.adwhale.sample.reward.ComposeRewardAdMainActivity
 import kr.co.adwhale.sample.transition.TransitionTestMainActivity
 import net.adwhale.sdk.mediation.ads.ADWHALE_POPUP_AD_CLOSE_REASON
@@ -95,6 +96,9 @@ class SampleMainActivity : AppCompatActivity() {
                             },
                             onNativeTemplateBindingWithStyle = {
                                 startActivity(Intent(this@SampleMainActivity, ComposeStyledTemplateBindingNativeMainActivity::class.java))
+                            },
+                            onOfferwall = {
+                                startActivity(Intent(this@SampleMainActivity, ComposeOfferwallMainActivity::class.java))
                             }
                         )
                     }
@@ -218,7 +222,8 @@ class SampleMainActivity : AppCompatActivity() {
         onAppOpenAd: () -> Unit,
         onNativeCustomBinding: () -> Unit,
         onNativeTemplateBinding: () -> Unit,
-        onNativeTemplateBindingWithStyle: () -> Unit
+        onNativeTemplateBindingWithStyle: () -> Unit,
+        onOfferwall: () -> Unit
     ) {
         var mediaUid by remember { mutableStateOf(TextFieldValue(initialMediaUid)) }
 
@@ -289,6 +294,12 @@ class SampleMainActivity : AppCompatActivity() {
 
             Button(onClick = onNativeTemplateBindingWithStyle, modifier = Modifier.fillMaxWidth()) {
                 Text("Native Template Binding Ad (with Style)")
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            Button(onClick = onOfferwall, modifier = Modifier.fillMaxWidth()) {
+                Text("Offerwall")
             }
         }
     }

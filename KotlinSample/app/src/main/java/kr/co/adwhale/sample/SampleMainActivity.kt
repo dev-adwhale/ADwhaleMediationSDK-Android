@@ -18,6 +18,7 @@ import kr.co.adwhale.sample.interstitial.ProgrammaticInterstitialMainActivity
 import kr.co.adwhale.sample.nativead.ProgrammaticCustomBindingNativeMainActivity
 import kr.co.adwhale.sample.nativead.ProgrammaticTemplateBindingNativeMainActivity
 import kr.co.adwhale.sample.nativead.StyledTemplateBindingNativeMainActivity
+import kr.co.adwhale.sample.offerwall.OfferwallMainActivity
 import kr.co.adwhale.sample.reward.ProgrammaticRewardAdMainActivity
 import kr.co.adwhale.sample.transition.TransitionTestMainActivity
 import net.adwhale.sdk.mediation.ads.ADWHALE_POPUP_AD_CLOSE_REASON
@@ -62,6 +63,7 @@ class SampleMainActivity : AppCompatActivity() {
         val btnNativeAdCustomBinding = binding.btnNativeCustomBinding
         val btnNativeAdTemplateBinding = binding.btnNativeTemplateBinding
         val btnNativeAdTemplateBindingWithStyle = binding.btnNativeTemplateBindingWithStyle
+        val btnOfferwall = binding.btnOfferwall
 
         etMediaUid.setText(getMetaData())
         btnProgrammaticBanner.setOnClickListener {
@@ -107,6 +109,11 @@ class SampleMainActivity : AppCompatActivity() {
         btnNativeAdTemplateBindingWithStyle.setOnClickListener {
             setMetaData(etMediaUid.text.toString())
             startActivity(Intent(this, StyledTemplateBindingNativeMainActivity::class.java))
+        }
+
+        btnOfferwall.setOnClickListener {
+            setMetaData(etMediaUid.text.toString())
+            startActivity(Intent(this, OfferwallMainActivity::class.java))
         }
     }
 

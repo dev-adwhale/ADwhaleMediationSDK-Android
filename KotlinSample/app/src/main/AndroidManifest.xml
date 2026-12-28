@@ -54,6 +54,9 @@
             android:name=".reward.ProgrammaticRewardAdMainActivity"
             android:exported="true" />
         <activity
+            android:name=".offerwall.OfferwallMainActivity"
+            android:exported="false" />
+        <activity
             android:name=".interstitial.ProgrammaticInterstitialMainActivity"
             android:exported="true" />
 

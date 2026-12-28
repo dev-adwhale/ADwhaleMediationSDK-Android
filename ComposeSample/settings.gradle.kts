@@ -29,6 +29,14 @@ dependencyResolutionManagement {
         // Kakao
         maven(url = "https://devrepo.kakao.com/nexus/content/groups/public/") {
         }
+        // PointClick SDK Repository (오퍼월을 쓰는 경우)
+        maven(url = "https://pointclicksdk.github.io/pointclick-sdk-android-maven/maven-repo") {
+            content { includeGroup("kr.co.pointclick.sdk.offerwall") }
+        }
+        // PointClick SDK가 사용하는 라이브러리 저장소 (오퍼월을 쓰는 경우)
+        maven(url = "https://jitpack.io") {
+            content { includeGroup("com.github.hannesa2") }
+        }
     }
 }
 
